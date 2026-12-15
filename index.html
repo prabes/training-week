@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Training">
 <title>Training Week Plan</title>
-<meta name="claude:search" content="A gym program that opens on today's workout, listing each exercise in order with sets, reps, effort and rest, and a big Now marker on the next one. Tap to tick exercises off and switch days; ticks are kept by date to build a daily streak with a calendar heatmap and a copyable backup. Separate tabs hold a weekly recovery grid, goals (lean bulk, V-taper, plyometrics and agility, cardio) and training rules. Also called a workout split, training log or gym checklist.">
+<meta name="claude:search" content="A gym program that opens on today's workout, listing each exercise in order with sets, reps, effort and rest, and a big Now marker on the next one. Tap to tick exercises off and switch days; ticks are kept by date to build a daily streak with a calendar heatmap and a copyable backup. A plan guide tab holds a weekly recovery grid, goals (lean bulk, V-taper, plyometrics and agility, cardio) and training rules. Also called a workout split, training log or gym checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -133,10 +133,9 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;bord
 </head>
 <body>
 <nav class="nav" aria-label="Sections">
-  <a href="#workout">Workout</a><a href="#streak">Streak</a><a href="#week">Week graph</a><a href="#goals">Goals</a><a href="#rules">Rules</a>
+  <a href="#workout">Workout</a><a href="#streak">Streak</a><a href="#guide">Plan guide</a>
 </nav>
 
-<div class="inst" id="inst" hidden><span>Install it: tap <b>Share</b>, then <b>Add to Home Screen</b>. Your data stays safe in the app.</span><button id="instx" aria-label="Hide">Hide</button></div>
 <section class="pane band" id="p-workout" style="padding-top:16px"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
   <div class="hero" id="hero"></div>
@@ -160,7 +159,10 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;bord
   <p class="hint" id="bm" role="status"></p>
 </div></section>
 
-<section class="pane band" id="p-week" hidden><div class="wrap">
+<div class="pane" id="p-guide" hidden>
+<section class="band"><div class="wrap">
+  <h1 style="font-size:clamp(34px,6vw,48px);margin-bottom:8px">Plan guide</h1>
+  <p style="margin-bottom:28px;color:var(--mute)">How the week is built, what it does for each goal, and the rules for every set.</p>
   <h2>Why the week is in this order</h2>
   <p style="margin-bottom:14px">Six gym days plus boxing on Saturday. Same exercises, sets and weights he set. Only the days are arranged so no muscle gets hit hard again before it has recovered. Darker cells mean harder work.</p>
   <div class="scroll"><table class="rg" id="rg"></table></div>
@@ -174,7 +176,7 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;bord
   </div>
 </div></section>
 
-<section class="pane band" id="p-goals" hidden><div class="wrap">
+<section class="band alt"><div class="wrap">
   <h2>What each goal gets from this week</h2>
   <div class="goals">
     <div class="g" style="--c:var(--push)"><div class="k">Goal 1</div><h3>Lean bulk</h3><p>The lifting gives your body the reason to grow. Food decides whether the gain is muscle or fat.</p><ul>
@@ -199,7 +201,7 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;bord
   </div>
 </div></section>
 
-<section class="pane band" id="p-rules" hidden><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>Rules for every set</h2>
   <ol class="rules">
     <li>Mobility first: 5–7 min of hip and ankle work before every session (90/90, couch stretch, deep squat, ankle rocks).</li>
@@ -213,6 +215,7 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;bord
     <li>Streak: a day counts when you tick 70% of it. Skipping Wednesday never breaks it.</li>
   </ol>
 </div></section>
+</div>
 
 <script>
 {
@@ -335,18 +338,14 @@ document.getElementById('rsb').addEventListener('click',()=>{const m=document.ge
 const M=[['Back / lats','--pull',{A:3,F:3,C:1}],['Chest + front delts','--push',{B:3,E:3,X:1}],['Side delts','--sh',{A:3,B:3,E:3,X:1}],['Biceps','--arms',{B:3,D:3,A:1,F:1}],['Triceps','--arms',{A:3,D:3,B:2,E:2}],['Grip / forearms','--rest',{B:3,E:3,C:2,A:1,F:1}],['Quads + glutes','--legs',{C:3,D:1,E:1,F:1,X:2}],['Hamstrings','--legs',{C:3,F:3,X:1}],['Cardio','--sport',{X:3}]];
 document.getElementById('rg').innerHTML='<tr><th></th>'+WEEK.map(d=>`<th>${d[1]}</th>`).join('')+'</tr>'+
   M.map(m=>`<tr><th>${m[0]}</th>`+WEEK.map(d=>{const v=m[2][d[2]]||0;return `<td class="${v?'l'+v:''}" style="--c:var(${m[1]})" title="${m[0]} ${d[1]}"></td>`}).join('')+'</tr>').join('');
-const P=['workout','streak','week','goals','rules'];
-function route(){const h=location.hash.slice(1),p=P.includes(h)?h:'workout';if(p==='streak')cal();if(p==='workout')render();
+const P=['workout','streak','guide'];
+function route(){const h=location.hash.slice(1),p=['week','goals','rules'].includes(h)?'guide':P.includes(h)?h:'workout';if(p==='streak')cal();if(p==='workout')render();
   P.forEach(x=>{document.getElementById('p-'+x).hidden=x!==p});
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+p?'page':'false'));scrollTo(0,0)}
 addEventListener('hashchange',route);
 render();route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-let hid=false;try{hid=localStorage.getItem('inst-hide')==='1'}catch(e){}
-if(!standalone&&!hid&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('inst').hidden=false;
-document.getElementById('instx').addEventListener('click',()=>{document.getElementById('inst').hidden=true;try{localStorage.setItem('inst-hide','1')}catch(e){}});
 }
 </script>
 </body>
