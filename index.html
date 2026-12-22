@@ -63,10 +63,15 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .mini svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .mini circle{fill:none;stroke-width:5;stroke:rgba(255,255,255,.28)}
 .mini circle+circle{stroke:#fff;stroke-linecap:round}
+.mini.live{width:66px;height:66px;border-radius:50%;background:var(--lv);color:#fff;text-decoration:none;align-content:center;font-size:18px;line-height:1.05;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.mini.live small{font:600 12px/1.1 Inter,sans-serif}
+.mini.live circle{stroke-width:4;stroke:rgba(255,255,255,.3)}
+.mini.live circle+circle{stroke:#fff}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:15px;background:var(--lv);color:#fff;font:700 16px Archivo,sans-serif;font-variant-numeric:tabular-nums}
 .hero .cta{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:46px;padding:4px 14px;border-radius:13px;background:#fff;color:#131417;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
 
 .list{padding:0;overflow:hidden}
-.ex{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:10px;padding:9px 12px 9px 10px}
+.ex{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px 9px 10px}
 .ex+.ex::before,.sets li+li::before{content:"";position:absolute;top:0;left:64px;right:0;border-top:1px solid var(--line)}
 .tk{position:relative;z-index:1;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .tk span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--mute) 55%,transparent);font:700 15px Archivo,sans-serif;transition:background .15s,transform .15s}
@@ -83,6 +88,8 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .chev{width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
 .ex.now{background:color-mix(in srgb,var(--c) 13%,var(--card))}
 .ex.now .tk span{background:var(--c);border-color:var(--c);color:#fff}
+.ex.live.now .tk span{background:var(--lv);border-color:var(--lv)}
+.ex.live.now{background:color-mix(in srgb,var(--lv) 14%,var(--card))}
 .ex.done .nm{color:var(--mute)}
 .ex.dis{opacity:.65}
 .quiet{border:0;background:var(--well);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;cursor:pointer}
@@ -161,6 +168,42 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .facts div{color:var(--mute)}
 .facts b{color:var(--ink)}
 
+.viz{--g0:light-dark(#257de0,#338ced);--g1:light-dark(#f47230,#e76624);--g2:light-dark(#00b894,#00a888);--g3:light-dark(#f2a600,#d28e05);--g4:light-dark(#ee7fac,#e24d8b);--g5:light-dark(#008a17,#0aac23)}
+.viz h2{font-size:19px;margin-bottom:4px}
+.viz .say{font-size:15px;margin-bottom:4px}
+.viz .cap{font-size:13px;color:var(--mute);margin-bottom:14px}
+.viz h3{font-size:15px;margin:18px 0 8px}
+.cols{position:relative;display:flex;height:150px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:13px;font-weight:600}
+.cols i{display:block;width:24px;background:var(--g0);border-radius:4px 4px 0 0}
+.cx{display:flex;font-size:12px;color:var(--mute);margin-top:6px}
+.cx span{flex:1;text-align:center}
+.br{display:grid;grid-template-columns:var(--lab,34px) minmax(0,1fr) auto;align-items:center;gap:10px;min-height:32px;font-size:14px}
+.br>b{font-weight:600;font-size:13px;min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:2px;height:16px}
+.seg i{display:block;border-radius:0}
+.seg i:last-child{border-radius:0 4px 4px 0}
+.key{display:flex;align-items:center;gap:8px;line-height:1.2}
+.key::before{content:"";flex:none;width:11px;height:11px;border-radius:3px;background:var(--k)}
+.rr{padding:7px 0}
+.rr>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.3}
+.rr>div:first-child b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk2{position:relative;height:12px;margin-top:5px}
+.trk2 i{display:block;height:100%;background:var(--g0);border-radius:0 4px 4px 0}
+.trk2 u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.viz select{width:100%;height:46px;border:0;border-radius:12px;background:var(--well);color:var(--ink);padding:0 12px;font:600 16px Inter,sans-serif;margin:8px 0 12px}
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+.viz svg text{font:500 12px Inter,sans-serif;fill:var(--mute)}
+.viz svg .end{font-weight:700;font-size:14px;fill:var(--ink)}
+.viz table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.viz th{font-weight:600;color:var(--mute);text-align:right}
+.viz td{text-align:right}
+.viz th:first-child,.viz td:first-child{text-align:left;padding-left:0}
+.viz th,.viz td{padding:6px 0 6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.viz details{margin-top:8px}
+.viz [data-tip]{cursor:pointer}
+#tip{position:fixed;z-index:20;max-width:240px;padding:9px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;white-space:pre-line;pointer-events:none}
+
 .plain{margin:0;padding-left:20px;font-size:15px}
 .plain li+li{margin-top:7px}
 
@@ -180,6 +223,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <nav class="nav" aria-label="Sections">
   <a href="#workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>Workout</a>
   <a href="#streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg>Streak</a>
+  <a href="#patterns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V5M17 16V9"/></svg>Patterns</a>
   <a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Data</a>
 </nav>
 
@@ -212,6 +256,15 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div><b>Skipping some?</b>Tap Next to pass an exercise. It comes back at the end, where you can do it or tap End the day. Skipped exercises count as not done.</div>
   </div>
 </div></section>
+
+<section class="pane" id="p-patterns" hidden><div class="wrap stack">
+  <h1 class="title" style="margin-bottom:0">Patterns</h1>
+  <div class="card viz" id="v1"></div>
+  <div class="card viz" id="v2"></div>
+  <div class="card viz" id="v3"></div>
+  <div class="card viz" id="v4"></div>
+</div></section>
+<div id="tip" role="status" hidden></div>
 
 <section class="pane" id="p-data" hidden><div class="wrap stack">
   <h1 class="title" style="margin-bottom:0">Your data</h1>
@@ -387,13 +440,14 @@ function render(){
   $('tabs').innerHTML=WEEK.map(w=>{const q=dateOf(w[0]);return `<button class="day${counts(q)?' ok':''}${w[0]===tk?' now':''}" role="tab" style="--c:var(${S[w[2]].c})" data-k="${w[0]}" aria-selected="${w[0]===k}" aria-label="${w[1]} ${q.getDate()}, ${S[w[2]].t}${counts(q)?', counted':''}">${w[1]}<b>${q.getDate()}</b></button>`}).join('');
   $('p-workout').style.setProperty('--c',`var(${I.c})`);
   const nd=ex.filter((e,i)=>isOn(d,i)).length,need=Math.ceil(ex.length*.7),s=stats(),live=a&&a.d===d?a.i:-1,over=!!st.end[d]&&live<0&&nd<ex.length,nowI=fut||over?-1:live>=0?live:ex.findIndex((e,i)=>!isOn(d,i)),began=nd||live>=0||Object.keys(st.sets[d]||{}).length;
-  $('hero').innerHTML=`<div class="hr"><div><h1>${I.t}</h1><p>${s.cur}-day streak · ${over?'day ended, ':''}${nd>=need?'today counts':over?`${need-nd} short of counting`:`${need-nd} more to count`}</p></div>
-    <div class="mini" aria-label="${nd} of ${ex.length} done"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="${nd/ex.length*100} 100" style="opacity:${nd?1:0}"/></svg>${nd}/${ex.length}</div></div>
+  const lw=a&&WEEK.find(w=>ymd(dateOf(w[0]))===a.d),lv=a&&a.p==='rest'?'var(--stop)':'var(--go)',rd=a&&reading(a);
+  $('hero').innerHTML=`<div class="hr"><div><h1>${I.t}</h1><p>${s.cur}-day streak · ${lw?`${nd}/${ex.length} done · `:''}${over?'day ended, ':''}${nd>=need?'today counts':over?`${need-nd} short of counting`:`${need-nd} more to count`}</p></div>
+    ${lw?`<a class="mini live" style="--lv:${lv}" href="#x-${lw[0]}-${a.i}" aria-label="${a.p==='rest'?'Resting':'Set running'}, open ${exOf(lw[2])[a.i].t}"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle id="la" cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="${rd.f} 100"/></svg><span class="lt">${rd.t}</span><small>${a.p==='rest'?'rest':'set'}</small></a>`:`<div class="mini" aria-label="${nd} of ${ex.length} done"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="${nd/ex.length*100} 100" style="opacity:${nd?1:0}"/></svg>${nd}/${ex.length}</div>`}</div>
     ${I.note?`<p style="margin-top:6px">${I.note}</p>`:''}${nowI>=0?`<a class="cta" href="#x-${k}-${nowI}">${began?'Continue':'Start'}: ${ex[nowI].t}</a>`:''}`.replace('today counts',k===tk?'today counts':'this day counts');
   $('list').innerHTML=`<div class="card list">`+ex.map((e,i)=>{const on=isOn(d,i),pl=plan(e),n=nDone(rawSets(d,i)),run=live===i,lt=pl.one?null:lastTime(d,e.t),mine=(st.wt[d]||{})[i];
-    const extra=run?`<b>${a.p==='rest'?'Resting now':'Set running'}</b>`:mine?`<b>${kg(mine)}</b>${on?'':` · ${n} of ${pl.min} sets`}`:n&&!on?`<b>${n} of ${pl.min} sets</b>`:over&&!on?'Skipped':lt?`Last session: <b>${kg(lt.w)}</b>`:'';
-    return `<div class="ex${on?' done':''}${i===nowI?' now':''}${fut?' dis':''}"><button class="tk${on?' on':''}" data-i="${i}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick off'} ${e.t}"${fut?' disabled':''}><span>${on?'✓':i||'W'}</span></button>
-    <div><div class="nm">${fut?e.t:`<a href="#x-${k}-${i}">${e.t}</a>`}</div><div class="sub">${e.s}${e.r?` · rest ${e.r}`:''}</div>${extra?`<div class="sub">${extra}</div>`:''}</div>${fut?'':'<i class="chev"></i>'}</div>`}).join('')+'</div>'+
+    const extra=run?`<b>${`${a.p==='rest'?'Resting after set':'Running: set'} ${a.j+1}`}</b>`:mine?`<b>${kg(mine)}</b>${on?'':` · ${n} of ${pl.min} sets`}`:n&&!on?`<b>${n} of ${pl.min} sets</b>`:over&&!on?'Skipped':lt?`Last session: <b>${kg(lt.w)}</b>`:'';
+    return `<div class="ex${on?' done':''}${i===nowI?' now':''}${run?' live':''}${fut?' dis':''}"${run?` style="--lv:${lv}"`:''}><button class="tk${on?' on':''}" data-i="${i}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick off'} ${e.t}"${fut?' disabled':''}><span>${on?'✓':i||'W'}</span></button>
+    <div><div class="nm">${fut?e.t:`<a href="#x-${k}-${i}">${e.t}</a>`}</div><div class="sub">${e.s}${e.r?` · rest ${e.r}`:''}</div>${extra?`<div class="sub">${extra}</div>`:''}</div>${fut?'':run?`<span class="pill lt">${rd.t}</span>`:'<i class="chev"></i>'}</div>`}).join('')+'</div>'+
     (fut?'<p class="small" style="margin-top:12px">This day is still ahead. You can look, but it opens on the day.</p>':
     `${nd&&nd<ex.length&&!over&&live<0?`<button class="act end${sureEnd?' sure':''}" id="de" style="width:100%;margin-top:12px">${endLabel()}</button>`:''}<div class="after">${over?'<p class="small">Day ended. Open a skipped exercise and tap START to pick it back up.</p>':''}<button class="quiet${sureDay?' sure':''}" id="rs" style="flex:none">${sureDay?'Tap again':'Clear this day'}</button></div>`);
 }
@@ -449,6 +503,10 @@ function drawEx(){
     li.querySelector('.sub').textContent=[pl.one||(o&&o.w!=null)?'':repTxt(pl),o&&o.w!=null?`${clock(o.w)} set`:'',o&&o.r!=null?`${clock(o.r)} rest`:'',q>=pl.min&&!o?'optional':''].filter(Boolean).join(' · ')||(pl.one?'One timed block':'')});
   hints();tickEx();
 }
+/* What the running timer reads right now: work counts up, rest counts down. */
+function reading(a){if(a.p==='work'){const s=Math.max(0,(Date.now()-a.t)/1000);return {t:clock(Math.floor(s)),f:s%60/60*100}}
+  const s=Math.max(0,a.t+a.r*1000-Date.now())/1000;return {t:clock(Math.ceil(s)),f:s/a.r*100}}
+function tickList(){const a=st.act;if(!a)return;const v=reading(a);document.querySelectorAll('.lt').forEach(e=>{if(e.textContent!==v.t)e.textContent=v.t});const c=$('la');if(c)c.setAttribute('stroke-dasharray',v.f+' 100')}
 function tickEx(){const a=st.act;let t='',f=0;
   if(cur.ph==='work'){const s=Math.max(0,(Date.now()-a.t)/1000);t=clock(Math.floor(s));f=s%60/60*100}
   else if(a&&(cur.ph==='rest'||cur.away)){const s=Math.max(0,a.t+a.r*1000-Date.now())/1000;t=clock(Math.ceil(s));f=s/a.r*100}
@@ -480,7 +538,7 @@ $('xl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)retur
   cur.sure=false;save();drawEx();awake()});
 $('xl').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));setWeight(cur.d,cur.i,+e.target.dataset.j,v>=0?v:null);save();hints();$('xr').disabled=false});
 $('xl').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-setInterval(()=>{if(settle()){cur?drawEx():!$('p-workout').hidden&&render();awake()}else if(cur)tickEx()},200);
+setInterval(()=>{if(settle()){cur?drawEx():!$('p-workout').hidden&&render();awake()}else if(cur)tickEx();else if(!$('p-workout').hidden)tickList()},200);
 
 /* ---------- streak calendar */
 function cal(){const s=stats(),weeks=16,start=addD(wk0,-7*(weeks-1)),first=Object.keys(st.log).sort()[0]||ymd(today);
@@ -521,14 +579,82 @@ $('rsb').addEventListener('click',()=>restore($('bk').value));
 $('imp').addEventListener('change',async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''});
 $('impl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('imp').click()}});
 
+/* ---------- patterns
+   GRP: muscle group of each row in a session (row 0 = warm-up). Index into GN. */
+const GN=['Back','Chest','Shoulders','Arms + grip','Legs + hips','Warm-up, core, cardio'];
+const GRP={A:'5000233324',B:'51113323341',C:'54444444',D:'53333444455',E:'52122334',F:'500020444445',X:'555'};
+const mins=s=>s>=60?Math.round(s/60)+' min':Math.round(s)+' s',DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,tipA=t=>`data-tip="${esc(t)}" tabindex="0"`;
+const tbl=(h,rows)=>`<details><summary>See the numbers</summary><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></details>`;
+const vz=(id,h,say,cap,body)=>{$(id).innerHTML=`<h2>${h}</h2><p class="say">${say}</p>${cap?`<p class="cap">${cap}</p>`:''}${body||''}`};
+const from4=()=>ymd(addD(today,-27));
+
+/* 1. Wednesday is optional, so it is never "planned" but can make up for a missed day. */
+function vConsistency(){const T='Consistency',k0=Object.keys(st.log).sort()[0];
+  if(!k0){vz('v1',T,'Finish your first session and this starts filling in.');return}
+  const f=pd(k0),byM=f.getFullYear()!==today.getFullYear()||f.getMonth()!==today.getMonth(),bins=new Map(),wd=DAYN.map(()=>[0,0]);
+  for(let d=f;d<=today;d=addD(d,1)){const c=counts(d),g=d.getDay();if(ymd(d)===ymd(today)&&!c)continue;
+    const s=byM?new Date(d.getFullYear(),d.getMonth(),1):addD(d,-g),k=ymd(s),b=bins.get(k)||{s,p:0,c:0};if(g!==3){b.p++;wd[g][1]++;if(!c)wd[g][0]++}if(c)b.c++;bins.set(k,b)}
+  const B=[...bins.values()].filter(b=>b.p).slice(-6).map(b=>({...b,v:Math.min(100,Math.round(b.c/b.p*100)),n:byM?b.s.toLocaleString('en',{month:'short'}):short(b.s)}));
+  if(!B.length){vz('v1',T,'Finish your first session and this starts filling in.');return}
+  const L=B[B.length-1],w=wd.map((x,g)=>({g,m:x[0],r:x[1]?x[0]/x[1]:0})).filter(x=>x.m>=2).sort((a,b)=>b.r-a.r||b.m-a.m),weak=w[0]&&(!w[1]||w[0].r>w[1].r)?` You miss ${DAYN[w[0].g]}s most.`:'';
+  vz('v1',T,`${byM?'This month':'This week'}: ${Math.min(L.c,L.p)} of ${L.p} planned days done.${weak}`,`Share of planned days that counted, by ${byM?'month':'week, until you have a second month'}. Wednesday can make up for a missed day.`,
+    `<div class="cols">${B.map(b=>`<div ${tipA(`${b.v}%\n${Math.min(b.c,b.p)} of ${b.p} planned days, ${byM?b.n:'week of '+b.n}`)}>${b.v}%<i style="height:${Math.max(b.v*1.2,2)}px"></i></div>`).join('')}</div><div class="cx">${B.map(b=>`<span>${b.n}</span>`).join('')}</div>`)}
+
+/* 2. Set time + rest time, last 4 weeks: weekday rows split by muscle group, then totals per group. */
+function vTime(){const T='Training time',g=GN.map(()=>({s:0,n:0})),day7=DAYN.map(()=>({g:GN.map(()=>0),d:new Set()}));
+  for(const d in st.sets){if(d<from4()||d>ymd(today))continue;const k=pd(d).getDay(),id=WEEK[k][2];for(const i in st.sets[d])for(const o of st.sets[d][i]){if(!o||o.w==null)continue;const q=+GRP[id][i],s=o.w+(o.r||0);g[q].s+=s;g[q].n++;day7[k].g[q]+=s;day7[k].d.add(d)}}
+  if(!g.some(x=>x.n)){vz('v2',T,'Do a few sets with START and FINISH to see where your time goes. Ticking a circle records no time.');return}
+  const D=day7.map((x,k)=>{const n=x.d.size||1,p=x.g.map(s=>s/n);return {k,n:x.d.size,p,t:p.reduce((a,b)=>a+b,0)}}),mx=Math.max(...D.map(x=>x.t)),gm=Math.max(...g.map(x=>x.s)),top=D.reduce((a,b)=>b.t>a.t?b:a),mus=g.slice(0,5).map((x,i)=>({...x,i})).sort((a,b)=>b.s-a.s),hi=mus[0],lo=mus[4];
+  vz('v2',T,`${DAYN[top.k]} is your longest day, about ${mins(top.t)}.${hi.s?` ${GN[hi.i]} got the most time${lo.s<hi.s?`, ${GN[lo.i].toLowerCase()} the least`:''}.`:''}`,'Set time plus rest time, last 4 weeks. Only sets done with the timer.',
+    `<h3 style="margin-top:0">Average session by day</h3>${D.map(x=>`<div class="br" ${x.n?tipA(`${DAYN[x.k]}: ${mins(x.t)}\n`+x.p.map((s,i)=>s?`${GN[i]}: ${mins(s)}`:'').filter(Boolean).join('\n')):''}><span>${WEEK[x.k][1]}</span><span class="seg">${x.p.map((s,i)=>s?`<i style="flex:0 1 ${s/mx*100}%;background:var(--g${i})"></i>`:'').join('')}</span><b>${x.n?mins(x.t):'–'}</b></div>`).join('')}
+    <h3>Total by muscle group</h3><div style="--lab:112px">${g.map((x,i)=>`<div class="br" ${tipA(`${GN[i]}: ${mins(x.s)}\n${x.n} sets in 4 weeks`)}><span class="key" style="--k:var(--g${i})">${GN[i]}</span><span class="seg">${x.s?`<i style="width:${x.s/gm*100}%;background:var(--g${i})"></i>`:''}</span><b>${x.s?mins(x.s):'–'}</b></div>`).join('')}</div>`
+    +tbl(['Muscle group','Sets','Time','Share'],g.map((x,i)=>[GN[i],x.n,mins(x.s),Math.round(x.s/g.reduce((a,b)=>a+b.s,0)*100)+'%'])))}
+
+/* 3. Real rest = next set's start minus this set's finish. Gaps over 10 minutes are breaks, not rest. */
+function restRows(){const m={};for(const d in st.sets){if(d<from4()||d>ymd(today))continue;const ex=exOf(sidOn(pd(d)));
+    for(const i in st.sets[d]){const p=plan(ex[i]).rest,a=st.sets[d][i].filter(o=>o&&o.t&&o.w!=null).sort((x,y)=>x.t-y.t);if(!p)continue;
+      for(let q=1;q<a.length;q++){const s=(a[q].t-a[q-1].t)/1000-a[q-1].w;if(s>=0&&s<=600){const k=ex[i].t+'|'+p;(m[k]=m[k]||{t:ex[i].t,p,a:[]}).a.push(s)}}}}
+  return Object.values(m).map(x=>({...x,v:avg(x.a),n:x.a.length})).sort((a,b)=>Math.abs(b.v-b.p)-Math.abs(a.v-a.p))}
+const off=x=>{const d=Math.round(x);return Math.abs(d)<5?'on plan':`${Math.abs(d)}s ${d>0?'longer':'shorter'}`};
+function vRest(){const T='Rest between sets',R=restRows(),n=R.reduce((a,x)=>a+x.n,0);
+  if(n<3){vz('v3',T,'Time a few back-to-back sets and this compares your real rest with the plan.');return}
+  const o=R.reduce((a,x)=>a+(x.v-x.p)*x.n,0)/n,top=R.slice(0,6),mx=Math.max(...top.map(x=>Math.max(x.v,x.p))),c=s=>clock(Math.round(s));
+  vz('v3',T,Math.abs(o)<5?'On average, you rest as long as planned.':`On average, you rest ${off(o)} than planned.`,`Bar: your average rest. Line: the plan. ${R.length>6?'The 6 exercises furthest from plan, last':'Last'} 4 weeks.`,
+    top.map(x=>`<div class="rr" ${tipA(`${c(x.v)} real, ${c(x.p)} planned\n${x.n} rest${x.n>1?'s':''} measured`)}><div><span>${x.t}</span><b>${c(x.v)}</b></div><div class="trk2"><i style="width:${x.v/mx*100}%"></i><u style="left:${x.p/mx*100}%"></u></div></div>`).join('')
+    +tbl(['Exercise','Real','Plan','Gap'],R.map(x=>[x.t,c(x.v),c(x.p),off(x.v-x.p)])))}
+
+/* 4. Heaviest set of each session, one exercise at a time. */
+let wEx='';
+function wHist(){const m={};for(const d of Object.keys(st.wt).filter(isDate).sort()){const ex=exOf(sidOn(pd(d)));for(const i in st.wt[d]){const v=st.wt[d][i].filter(x=>x!=null);if(v.length&&ex[i])(m[ex[i].t]=m[ex[i].t]||[]).push({d,v:Math.max(...v)})}}return m}
+function vWeight(){const T='Weight progress',m=wHist(),N=Object.keys(m).sort((a,b)=>m[b].length-m[a].length);
+  if(!N.length){vz('v4',T,'Enter a weight on any set and your progress shows up here.');return}
+  if(!m[wEx])wEx=N[0];const A=m[wEx].slice(-12),L=A[A.length-1],F=A[0],df=+(L.v-F.v).toFixed(2);let same=1;while(same<A.length&&A[A.length-1-same].v===L.v)same++;
+  const say=A.length<2?`${L.v} kg on ${short(pd(L.d))}. One more session draws the line.`:same>=3?`Same weight for ${same} sessions. If your form is good, try a little more.`:df>0?`Up ${df} kg since ${short(pd(F.d))}.`:df<0?`Down ${-df} kg since ${short(pd(F.d))}.`:`Level with ${short(pd(F.d))}.`;
+  let g='';if(A.length>1){const W=320,H=170,l=34,rr=44,t=12,b=26,vs=A.map(x=>x.v),lo0=Math.min(...vs),hi0=Math.max(...vs),st5=[.5,1,2,2.5,5,10,20,25,50,100].find(s=>(hi0-lo0||1)/s<=3)||200,lo=Math.max(0,Math.floor(lo0/st5)*st5-(lo0===hi0?st5:0)),hi=Math.ceil(hi0/st5)*st5+(lo0===hi0?st5:0),
+    t0=+pd(F.d),t1=+pd(L.d),X=d=>l+(+pd(d)-t0)/(t1-t0)*(W-l-rr),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b),tk5=[];for(let v=lo;v<=hi+1e-9;v+=st5)tk5.push(+v.toFixed(2));
+    g=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(wEx)}, heaviest set per session">${tk5.map(v=>`<line x1="${l}" x2="${W-rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')}
+      <text x="${l}" y="${H-4}">${short(pd(F.d))}</text><text x="${W-rr}" y="${H-4}" text-anchor="end">${short(pd(L.d))}</text>
+      <polyline points="${A.map(x=>X(x.d)+','+Y(x.v)).join(' ')}" fill="none" stroke="var(--g0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${A.map(x=>`<g ${tipA(`${x.v} kg\n${short(pd(x.d))}`)}><circle cx="${X(x.d)}" cy="${Y(x.v)}" r="13" fill="transparent"/><circle cx="${X(x.d)}" cy="${Y(x.v)}" r="4" fill="var(--g0)" stroke="var(--card)" stroke-width="2" paint-order="stroke"/></g>`).join('')}
+      <text class="end" x="${W-rr+9}" y="${Y(L.v)+5}">${L.v}</text></svg>`+tbl(['Session','Heaviest set'],A.slice().reverse().map(x=>[short(pd(x.d)),x.v+' kg']))}
+  vz('v4',T,say,'',`<select id="wsel" aria-label="Exercise">${N.map(n=>`<option${n===wEx?' selected':''}>${esc(n)}</option>`).join('')}</select>${g?'<p class="cap">Heaviest set of each session, in kg.</p>':''}${g}`)}
+function patterns(){vConsistency();vTime();vRest();vWeight()}
+$('v4').addEventListener('change',e=>{if(e.target.id==='wsel'){wEx=e.target.value;$('tip').hidden=true;vWeight()}});
+/* One tooltip for every chart: hover, tap or keyboard focus. */
+const tipOn=e=>{const b=e.target.closest&&e.target.closest('[data-tip]'),t=$('tip');if(!b){t.hidden=true;return}t.textContent=b.dataset.tip;t.hidden=false;const q=b.getBoundingClientRect(),z=t.getBoundingClientRect();
+  t.style.left=Math.max(8,Math.min(innerWidth-z.width-8,q.left+q.width/2-z.width/2))+'px';t.style.top=(q.top-z.height-8<8?q.bottom+8:q.top-z.height-8)+'px'};
+for(const v of ['click','pointerover','focusin'])$('p-patterns').addEventListener(v,tipOn);
+addEventListener('scroll',()=>{$('tip').hidden=true},{passive:true});
+
 /* ---------- routing */
-const P=['workout','streak','data'];
+const P=['workout','streak','patterns','data'];
 function route(){const h=location.hash.slice(1),x=h.match(/^x-([a-z]{3})-(\d+)$/),was=cur;cur=null;sureEnd=false;clearTimeout(sureT);settle();
   if(x&&WEEK.some(w=>w[0]===x[1])&&dateOf(x[1])<=today){const id=WEEK.find(w=>w[0]===x[1])[2],ex=exOf(id),e=ex[+x[2]];
     if(e){day=x[1];cur={k:day,i:+x[2],d:ymd(dateOf(day)),e,ex,pl:plan(e),c:S[id].c,pick:null};P.forEach(q=>{$('p-'+q).hidden=true});$('p-ex').hidden=false;document.querySelector('.nav').hidden=true;build();drawEx();scrollTo(0,0);return}}
   $('p-ex').hidden=true;document.querySelector('.nav').hidden=false;
   const p=P.includes(h)?h:'workout';
-  if(p==='streak')cal();if(p==='workout'){sureDay=false;render()}if(p==='data')dataTab();
+  if(p==='streak')cal();if(p==='workout'){sureDay=false;render()}if(p==='data')dataTab();if(p==='patterns')patterns();$('tip').hidden=true;
   P.forEach(q=>{$('p-'+q).hidden=q!==p});
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+p?'page':'false'));scrollTo(0,was&&p==='workout'?listY:0)}
 addEventListener('hashchange',route);
