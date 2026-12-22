@@ -413,8 +413,9 @@ function put(o,d,i,v){if(v==null){if(o[d]){delete o[d][i];if(!Object.keys(o[d]).
 function writeSets(d,i,a,pl){const n=nDone(a);put(st.sets,d,i,n?a:null);put(st.log,d,i,n>=pl.min?true:null)}
 const clearEx=(d,i)=>{put(st.log,d,i,null);put(st.sets,d,i,null);if(st.act&&st.act.d===d&&st.act.i===i)st.act=null};
 function setWeight(d,i,j,v){const w=((st.wt[d]||{})[i]||[]).slice();while(w.length<=j)w.push(null);w[j]=v;put(st.wt,d,i,w.some(x=>x!=null)?w:null)}
+const ago=dt=>{const n=Math.round((today-dt)/864e5);return n===1?'1 day ago':n+' days ago'};
 function lastTime(d,name){for(const q of Object.keys(st.wt).filter(x=>x<d).sort().reverse()){const dt=pd(q),i=exOf(sidOn(dt)).findIndex(x=>x.t===name),w=i>=0&&st.wt[q][i];
-  if(w&&w.some(v=>v!=null))return {w,when:short(dt)}}return null}
+  if(w&&w.some(v=>v!=null))return {w,when:short(dt)+` (${ago(dt)})`}}return null}
 const kg=w=>Array.from(w,v=>v==null?'–':v).join(' · ')+' kg';
 
 /* ---------- streak */
