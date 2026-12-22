@@ -126,13 +126,15 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .disk[data-p=work]{--d:var(--card);color:var(--ink);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .disk[data-p=work] .ac{background:var(--go);color:#fff;border-radius:20px;padding:12px 19px}
 .disk[data-p=rest]{--d:var(--stop)}
-.lastw{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
-.lastw b{font:700 18px/1.2 Archivo,sans-serif;text-align:right}
-.lastw b.none{font:500 15px/1.3 Inter,sans-serif;color:var(--mute)}
+.lastw{padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
 .sets{list-style:none;margin:0;padding:0}
 .sets li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 12px 6px 10px}
 .sets .cur{background:color-mix(in srgb,var(--p) 13%,var(--card))}
 .sets .cur .tk span{border-color:var(--p)}
+.lastk{font-size:15px;line-height:1.35;margin-top:2px}
+.lastk b{font-weight:700;white-space:nowrap}
+@media(max-width:350px){.lastk{font-size:13px}}
+.sets .sub:empty{display:none}
 .lw{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
 .wt{display:flex;align-items:center;height:44px;border-radius:12px;background:var(--well);padding-right:10px;font-size:14px;color:var(--mute);cursor:text}
 .wt input{width:62px;height:44px;border:0;background:none;color:var(--ink);font:700 18px Archivo,sans-serif;text-align:right;padding:0 5px 0 0;outline:none}
@@ -413,7 +415,7 @@ const clearEx=(d,i)=>{put(st.log,d,i,null);put(st.sets,d,i,null);if(st.act&&st.a
 function setWeight(d,i,j,v){const w=((st.wt[d]||{})[i]||[]).slice();while(w.length<=j)w.push(null);w[j]=v;put(st.wt,d,i,w.some(x=>x!=null)?w:null)}
 function lastTime(d,name){for(const q of Object.keys(st.wt).filter(x=>x<d).sort().reverse()){const dt=pd(q),i=exOf(sidOn(dt)).findIndex(x=>x.t===name),w=i>=0&&st.wt[q][i];
   if(w&&w.some(v=>v!=null))return {w,when:short(dt)}}return null}
-const kg=w=>{const v=w.filter(x=>x!=null);return (v.every(x=>x===v[0])?v[0]:v.join(' · '))+' kg'};
+const kg=w=>Array.from(w,v=>v==null?'–':v).join(' · ')+' kg';
 
 /* ---------- streak */
 const sizeOn=d=>exOf(sidOn(d)).length,doneOn=d=>Object.values(st.log[ymd(d)]||{}).filter(Boolean).length;
@@ -475,9 +477,9 @@ function build(){const {k,i,d,e,pl,ex}=cur;
   $('xt').textContent=e.t;$('xo').textContent=i?`${i} of ${ex.length-1}`:'Warm-up';$('xn').textContent=e.n||'';$('xn').hidden=!e.n;
   $('xm').innerHTML=`<span>${e.s}</span>${e.x?`<span>Effort ${e.x}</span>`:''}${e.r?`<span>Rest ${e.r}</span>`:''}`;
   cur.last=pl.one?null:lastTime(d,e.t);$('xw').hidden=pl.one;
-  $('xw').innerHTML=cur.last?`<span>Last session <span class="small">${cur.last.when}</span></span><b>${kg(cur.last.w)}</b>`:'<span>Last session</span><b class="none">No weight logged yet</b>';
+  $('xw').innerHTML=cur.last?`Last session: ${cur.last.when}`:'No weight logged for this exercise yet';
   const w=(st.wt[d]||{})[i]||[];
-  $('xl').innerHTML=Array.from({length:pl.max},(_,j)=>`<li><button class="tk" data-j="${j}"><span></span></button><div><div class="nm">${pl.one?e.s:'Set '+(j+1)}${cur.last?` <span class="lw">last ${cur.last.w[j]!=null?cur.last.w[j]+' kg':'–'}</span>`:''}</div><div class="sub"></div></div>${pl.one?'':`<label class="wt"><input data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="6" aria-label="Weight for set ${j+1} in kg" value="${w[j]!=null?w[j]:''}">kg</label>`}</li>`).join('');
+  $('xl').innerHTML=Array.from({length:pl.max},(_,j)=>`<li><button class="tk" data-j="${j}"><span></span></button><div><div class="nm">${pl.one?e.s:'Set '+(j+1)}${cur.last?` <span class="lw">${repTxt(pl)}</span></div><div class="lastk">Last session <b>${cur.last.w[j]!=null?cur.last.w[j]+' kg':'–'}</b>`:pl.one?'':` <span class="lw">${repTxt(pl)}</span>`}</div><div class="sub"></div></div>${pl.one?'':`<label class="wt"><input data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="6" aria-label="Weight for set ${j+1} in kg" value="${w[j]!=null?w[j]:''}">kg</label>`}</li>`).join('');
 }
 function drawEx(){
   const {k,i,d,e,pl,ex}=cur,a=st.act,mine=!!a&&a.d===d&&a.i===i,s=setsOf(d,i,pl),n=nDone(s),on=isOn(d,i);
@@ -500,7 +502,7 @@ function drawEx(){
   $('xe').className='act end'+(sureEnd?' sure':'');$('xe').textContent=endLabel();
   [...$('xl').children].forEach((li,q)=>{const b=li.querySelector('.tk'),o=s[q],c=q===j&&ph!=='done';li.className=c?'cur':'';b.className='tk'+(o?' on':'');b.firstChild.textContent=o?'✓':q+1;
     b.setAttribute('aria-pressed',!!o);b.setAttribute('aria-label',(o?'Untick':'Tick')+' set '+(q+1));
-    li.querySelector('.sub').textContent=[pl.one||(o&&o.w!=null)?'':repTxt(pl),o&&o.w!=null?`${clock(o.w)} set`:'',o&&o.r!=null?`${clock(o.r)} rest`:'',q>=pl.min&&!o?'optional':''].filter(Boolean).join(' · ')||(pl.one?'One timed block':'')});
+    li.querySelector('.sub').textContent=[o&&o.w!=null?`${clock(o.w)} set`:'',o&&o.r!=null?`${clock(o.r)} rest`:'',q>=pl.min&&!o?'optional':''].filter(Boolean).join(' · ')||(pl.one?'One timed block':'')});
   hints();tickEx();
 }
 /* What the running timer reads right now: work counts up, rest counts down. */
@@ -512,9 +514,11 @@ function tickEx(){const a=st.act;let t='',f=0;
   else if(a&&(cur.ph==='rest'||cur.away)){const s=Math.max(0,a.t+a.r*1000-Date.now())/1000;t=clock(Math.ceil(s));f=s/a.r*100}
   else if(cur.ph==='done')f=100;
   if($('xc').textContent!==t)$('xc').textContent=t;$('arc').setAttribute('stroke-dasharray',f+' 100');$('arc').style.opacity=f?1:0}
-/* Empty weight boxes show a grey suggestion (the set before, else last session). FINISH saves it. */
-function suggest(j){const w=(st.wt[cur.d]||{})[cur.i]||[];for(let q=j-1;q>=0;q--)if(w[q]!=null)return w[q];
-  const l=cur.last&&cur.last.w;if(!l)return null;for(let q=Math.min(j,l.length-1);q>=0;q--)if(l[q]!=null)return l[q];return l.find(v=>v!=null)}
+/* Empty weight boxes show a grey suggestion FINISH saves it: the same set last session,
+   or the set before if you are lifting something different today. */
+function suggest(j){const w=(st.wt[cur.d]||{})[cur.i]||[],l=cur.last&&cur.last.w;
+  for(let q=j-1;q>=0;q--)if(w[q]!=null)return l&&l[j]!=null&&l[q]===w[q]?l[j]:w[q];
+  if(!l)return null;for(let q=Math.min(j,l.length-1);q>=0;q--)if(l[q]!=null)return l[q];return l.find(v=>v!=null)}
 function hints(){$('xl').querySelectorAll('input').forEach((b,j)=>{const v=suggest(j);b.placeholder=v==null?'–':v})}
 function keepWeight(j){const b=$('xl').querySelector(`input[data-j="${j}"]`);if(!b||b.value.trim())return;const v=suggest(j);if(v==null)return;setWeight(cur.d,cur.i,j,v);b.value=v}
 function goNext(){if(cur.nx>=0&&cur.nx<cur.i){st.lap=cur.d;save()}const h=$('xg').getAttribute('href');if(h==='#workout'){listY=0;location.hash='workout'}else location.replace(h)}
