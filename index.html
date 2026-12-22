@@ -131,8 +131,10 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .wt input::placeholder{color:var(--mute);opacity:.75;font-weight:600}
 .wt:focus-within{box-shadow:0 0 0 2px var(--ink)}
 .acts{position:fixed;inset:auto 0 0;z-index:9;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px max(14px,4vw) calc(10px + var(--foot))}
-.acts div{display:flex;gap:10px;max-width:560px;margin:0 auto}
+.acts div{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin:0 auto}
 .act{flex:1 1 0;min-height:52px;padding:5px 12px;border:0;border-radius:15px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:700;font-size:15px;line-height:1.2;background:var(--well);color:var(--ink);cursor:pointer}
+.act.end{flex:0 0 100%;min-height:46px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mute) 45%,transparent)}
+#p-ex:has(#xe:not([hidden])){padding-bottom:calc(150px + var(--foot))}
 .act.main{background:var(--ink);color:var(--bg)}
 .act.sure{background:var(--stop);color:#fff}
 .act:disabled{color:var(--mute);opacity:.6;cursor:default}
@@ -212,7 +214,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <div class="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46.5" pathLength="60"/><circle class="arc" id="arc" cx="50" cy="50" r="46.5" pathLength="100" stroke-dasharray="0 100"/></svg>
     <button class="disk" id="disk"><span class="tm" id="xc"></span><span class="ac" id="xa"></span></button></div>
   <div class="card" style="padding:0;overflow:hidden"><div class="lastw" id="xw"></div><ol class="sets" id="xl"></ol></div>
-  <div class="acts"><div><button class="act" id="xs"></button><button class="act" id="xr"></button><a class="act" id="xg"><span class="two" id="xgt"></span></a></div></div>
+  <div class="acts"><div><button class="act end" id="xe"></button><button class="act" id="xs"></button><button class="act" id="xr"></button><a class="act" id="xg"><span class="two" id="xgt"></span></a></div></div>
 </div></section>
 
 <section class="pane" id="p-streak" hidden><div class="wrap stack">
@@ -224,6 +226,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <div><b>A day counts at 70%</b>Finish at least 70% of a session, warm-up included, and the day counts.</div>
     <div><b>Wednesday is the flex day</b>Skipping Wednesday never breaks your streak. Any other missed day resets it to 0.</div>
     <div><b>Forgot to tick?</b>Pick that day on the Workout tab, then tap the circle next to each exercise you did. This works for any day this week.</div>
+    <div><b>Skipping some?</b>Tap Next to pass an exercise. It comes back at the end, where you can do it or tap End the day. Skipped exercises count as not done.</div>
   </div>
 </div></section>
 
@@ -402,11 +405,13 @@ const dateOf=k=>addD(wk0,WEEK.findIndex(d=>d[0]===k));
    log[date][exercise]=true   exercise ticked
    sets[date][exercise]=[..]  one entry per set: null = not done, {t:start ms, w:set seconds, r:rest seconds} = done
    wt[date][exercise]=[..]    kg per set
+   end[date]=true             day ended early: what is left counts as skipped
+   lap                        date on which Next has looped back to skipped exercises
    act                        the one set that is running or resting now */
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d),num=v=>typeof v==='number'&&isFinite(v);
 const cleanSet=v=>{if(num(v))return {w:v};if(!v||typeof v!=='object')return null;const o={};for(const f of ['t','w','r'])if(num(v[f]))o[f]=v[f];return o};
 let st={};try{st=JSON.parse(localStorage.getItem('tw4')||'null')||{}}catch(e){}
-for(const f of ['log','sets','wt'])st[f]=st[f]||{};
+for(const f of ['log','sets','wt','end'])st[f]=st[f]||{};
 for(const d in st.sets)for(const i in st.sets[d])st.sets[d][i]=st.sets[d][i].map(cleanSet);
 if(st.act&&st.act.j==null)st.act.j=((st.sets[st.act.d]||{})[st.act.i]||[]).length;
 let okSave=true;
@@ -441,6 +446,15 @@ function stats(){const keys=Object.keys(st.log).sort();let best=0,run=0,total=0;
   if(keys.length)for(let d=pd(keys[0]);d<=today;d=addD(d,1)){if(counts(d)){run++;total++}else if(d.getDay()!==3)run=0;best=Math.max(best,run)}
   const c=streakFrom(today);return {cur:c,best:Math.max(best,c),total}}
 
+/* ---------- ending a day with exercises left over */
+const needOn=d=>Math.ceil(sizeOn(pd(d))*.7),nTicked=d=>doneOn(pd(d));
+let sureEnd=false,sureT=0;
+const endLabel=()=>sureEnd?"Tap again: this day won't count":'End the day';
+/* Asks for a second tap only when the day would fall short of 70%. */
+function endDay(d,n,redraw){clearTimeout(sureT);
+  if(n<needOn(d)&&!sureEnd){sureEnd=true;sureT=setTimeout(()=>{sureEnd=false;redraw()},4000);redraw();return false}
+  sureEnd=false;if(st.act&&st.act.d===d&&st.act.p==='rest')finishSet();st.end[d]=true;save();awake();listY=0;return true}
+
 /* ---------- workout list */
 let day=tk,listY=0,cur=null,sureDay=false;
 function nextOf(ex,d,i){let n=ex.findIndex((x,j)=>j>i&&!isOn(d,j));return n<0?ex.findIndex((x,j)=>j!==i&&!isOn(d,j)):n}
@@ -448,21 +462,22 @@ function render(){
   const k=day,id=WEEK.find(d=>d[0]===k)[2],I=S[id],dt=dateOf(k),d=ymd(dt),fut=dt>today,ex=exOf(id),a=st.act;
   $('tabs').innerHTML=WEEK.map(w=>{const q=dateOf(w[0]);return `<button class="day${counts(q)?' ok':''}${w[0]===tk?' now':''}" role="tab" style="--c:var(${S[w[2]].c})" data-k="${w[0]}" aria-selected="${w[0]===k}" aria-label="${w[1]} ${q.getDate()}, ${S[w[2]].t}${counts(q)?', counted':''}">${w[1]}<b>${q.getDate()}</b></button>`}).join('');
   $('p-workout').style.setProperty('--c',`var(${I.c})`);
-  const nd=ex.filter((e,i)=>isOn(d,i)).length,need=Math.ceil(ex.length*.7),s=stats(),live=a&&a.d===d?a.i:-1,nowI=fut?-1:live>=0?live:ex.findIndex((e,i)=>!isOn(d,i)),began=nd||live>=0||Object.keys(st.sets[d]||{}).length;
-  $('hero').innerHTML=`<div class="hr"><div><h1>${I.t}</h1><p>${s.cur}-day streak · ${nd>=need?'today counts':`${need-nd} more to count`}</p></div>
+  const nd=ex.filter((e,i)=>isOn(d,i)).length,need=Math.ceil(ex.length*.7),s=stats(),live=a&&a.d===d?a.i:-1,over=!!st.end[d]&&live<0&&nd<ex.length,nowI=fut||over?-1:live>=0?live:ex.findIndex((e,i)=>!isOn(d,i)),began=nd||live>=0||Object.keys(st.sets[d]||{}).length;
+  $('hero').innerHTML=`<div class="hr"><div><h1>${I.t}</h1><p>${s.cur}-day streak · ${over?'day ended, ':''}${nd>=need?'today counts':over?`${need-nd} short of counting`:`${need-nd} more to count`}</p></div>
     <div class="mini" aria-label="${nd} of ${ex.length} done"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="${nd/ex.length*100} 100" style="opacity:${nd?1:0}"/></svg>${nd}/${ex.length}</div></div>
     ${I.note?`<p style="margin-top:6px">${I.note}</p>`:''}${nowI>=0?`<a class="cta" href="#x-${k}-${nowI}">${began?'Continue':'Start'}: ${ex[nowI].t}</a>`:''}`.replace('today counts',k===tk?'today counts':'this day counts');
   $('list').innerHTML=`<div class="card list">`+ex.map((e,i)=>{const on=isOn(d,i),pl=plan(e),n=nDone(rawSets(d,i)),run=live===i,lt=pl.one?null:lastTime(d,e.t),mine=(st.wt[d]||{})[i];
-    const extra=run?`<b>${a.p==='rest'?'Resting now':'Set running'}</b>`:mine?`<b>${kg(mine)}</b>${on?'':` · ${n} of ${pl.min} sets`}`:n&&!on?`<b>${n} of ${pl.min} sets</b>`:lt?`Last session: <b>${kg(lt.w)}</b>`:'';
+    const extra=run?`<b>${a.p==='rest'?'Resting now':'Set running'}</b>`:mine?`<b>${kg(mine)}</b>${on?'':` · ${n} of ${pl.min} sets`}`:n&&!on?`<b>${n} of ${pl.min} sets</b>`:over&&!on?'Skipped':lt?`Last session: <b>${kg(lt.w)}</b>`:'';
     return `<div class="ex${on?' done':''}${i===nowI?' now':''}${fut?' dis':''}"><button class="tk${on?' on':''}" data-i="${i}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick off'} ${e.t}"${fut?' disabled':''}><span>${on?'✓':i||'W'}</span></button>
     <div><div class="nm">${fut?e.t:`<a href="#x-${k}-${i}">${e.t}</a>`}</div><div class="sub">${e.s}${e.r?` · rest ${e.r}`:''}</div>${extra?`<div class="sub">${extra}</div>`:''}</div>${fut?'':'<i class="chev"></i>'}</div>`}).join('')+'</div>'+
     (fut?'<p class="small" style="margin-top:12px">This day is still ahead. You can look, but it opens on the day.</p>':
-    `<div class="after"><p class="small">Tap an exercise for its timer. Tap a circle to tick it off without one.</p><button class="quiet${sureDay?' sure':''}" id="rs" style="flex:none">${sureDay?'Tap again':'Clear this day'}</button></div>`);
+    `${nd&&nd<ex.length&&!over&&live<0?`<button class="act end${sureEnd?' sure':''}" id="de" style="width:100%;margin-top:12px">${endLabel()}</button>`:''}<div class="after"><p class="small">${over?'Day ended. Open a skipped exercise and tap START to pick it back up.':'Tap an exercise for its timer. Tap a circle to tick it off without one.'}</p><button class="quiet${sureDay?' sure':''}" id="rs" style="flex:none">${sureDay?'Tap again':'Clear this day'}</button></div>`);
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){day=b.dataset.k;sureDay=false;render()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){day=b.dataset.k;sureDay=sureEnd=false;render()}});
 $('hero').addEventListener('click',()=>{listY=0});
 $('list').addEventListener('click',e=>{const d=ymd(dateOf(day));
-  if(e.target.id==='rs'){if(!sureDay){sureDay=true;render();return}sureDay=false;delete st.log[d];delete st.sets[d];if(st.act&&st.act.d===d)st.act=null;save();render();awake();return}
+  if(e.target.id==='de'){if(endDay(d,nTicked(d),()=>{if(!cur)render()})){render();scrollTo(0,0)}return}
+  if(e.target.id==='rs'){if(!sureDay){sureDay=true;render();return}sureDay=false;delete st.log[d];delete st.sets[d];delete st.end[d];if(st.lap===d)delete st.lap;if(st.act&&st.act.d===d)st.act=null;save();render();awake();return}
   if(e.target.closest('.nm a')){listY=scrollY;return}
   const b=e.target.closest('.tk');if(!b||b.disabled)return;const i=+b.dataset.i;sureDay=false;
   if(isOn(d,i)){if(rawSets(d,i).some(s=>s&&s.w!=null)){listY=scrollY;location.hash=`x-${day}-${i}`;return}clearEx(d,i)}
@@ -501,7 +516,10 @@ function drawEx(){
   if(busy||!(n||hasW))cur.sure=false;
   $('xs').hidden=!busy;$('xs').textContent=ph==='rest'?'Skip rest':'Cancel this set';$('xs').className='act'+(ph==='rest'&&!enough?' main':'');
   $('xr').hidden=busy;$('xr').disabled=!(n||hasW);$('xr').textContent=cur.sure?'Tap again to clear':'Clear these sets';$('xr').className='act'+(cur.sure?' sure':'');
-  $('xg').hidden=ph==='work'||(ph==='rest'&&!enough);$('xg').className='act'+(enough?' main':'');$('xgt').textContent=nx<0?'Finish workout':'Next: '+ex[nx].t;$('xg').href=nx<0?'#workout':`#x-${k}-${nx}`;
+  $('xg').hidden=ph==='work'||(ph==='rest'&&!enough);$('xg').className='act'+(enough?' main':'');$('xgt').textContent=nx<0?'Finish workout':(nx<i?'Back to: ':'Next: ')+ex[nx].t;$('xg').href=nx<0?'#workout':`#x-${k}-${nx}`;
+  const tot=cur.tot=nTicked(d)+(!on&&ph==='rest'&&enough?1:0),left2=nx>=0||!(on||enough);
+  $('xe').hidden=ph==='work'||ph==='other'||!tot||!left2||!!st.end[d]||!(st.lap===d||nx<i);
+  $('xe').className='act end'+(sureEnd?' sure':'');$('xe').textContent=endLabel();
   [...$('xl').children].forEach((li,q)=>{const b=li.querySelector('.tk'),o=s[q],c=q===j&&ph!=='done';li.className=c?'cur':'';b.className='tk'+(o?' on':'');b.firstChild.textContent=o?'✓':q+1;
     b.setAttribute('aria-pressed',!!o);b.setAttribute('aria-label',(o?'Untick':'Tick')+' set '+(q+1));
     li.querySelector('.sub').textContent=[pl.one||(o&&o.w!=null)?'':repTxt(pl),o&&o.w!=null?`${clock(o.w)} set`:'',o&&o.r!=null?`${clock(o.r)} rest`:'',q>=pl.min&&!o?'optional':''].filter(Boolean).join(' · ')||(pl.one?'One timed block':'')});
@@ -517,18 +535,19 @@ function suggest(j){const w=(st.wt[cur.d]||{})[cur.i]||[];for(let q=j-1;q>=0;q--
   const l=cur.last&&cur.last.w;if(!l)return null;for(let q=Math.min(j,l.length-1);q>=0;q--)if(l[q]!=null)return l[q];return l.find(v=>v!=null)}
 function hints(){$('xl').querySelectorAll('input').forEach((b,j)=>{const v=suggest(j);b.placeholder=v==null?'–':v})}
 function keepWeight(j){const b=$('xl').querySelector(`input[data-j="${j}"]`);if(!b||b.value.trim())return;const v=suggest(j);if(v==null)return;setWeight(cur.d,cur.i,j,v);b.value=v}
-function goNext(){const h=$('xg').getAttribute('href');if(h==='#workout'){listY=0;location.hash='workout'}else location.replace(h)}
+function goNext(){if(cur.nx>=0&&cur.nx<cur.i){st.lap=cur.d;save()}const h=$('xg').getAttribute('href');if(h==='#workout'){listY=0;location.hash='workout'}else location.replace(h)}
 let lock=null;
 async function awake(){try{if(st.act&&!lock&&document.visibilityState==='visible'&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}else if(!st.act&&lock)await lock.release()}catch(e){}}
 $('disk').addEventListener('click',()=>{const a=st.act,ph=cur.ph;
   if(ph==='done'){goNext();return}
   if(ph==='other'){const w=WEEK.find(w=>ymd(dateOf(w[0]))===a.d);if(w)location.hash=`x-${w[0]}-${a.i}`;else{st.act=null;save();drawEx()}return}
-  if(ph==='ready'){if(a)finishSet();const t=Date.now();st.act={d:cur.d,i:cur.i,j:cur.j,p:'work',t,s:t,r:cur.pl.rest}}
+  if(ph==='ready'){if(a)finishSet();delete st.end[cur.d];const t=Date.now();st.act={d:cur.d,i:cur.i,j:cur.j,p:'work',t,s:t,r:cur.pl.rest}}
   else if(ph==='work'){if(Date.now()-a.t<700)return;a.w=Math.round((Date.now()-a.t)/1000);keepWeight(a.j);a.p='rest';a.t=Date.now();if(!a.r)finishSet();cur.pick=null}
   save();drawEx();awake()});
 $('xs').addEventListener('click',()=>{if(cur.ph==='rest')finishSet();else{cur.pick=st.act.j;st.act=null;save()}drawEx();awake()});
 $('xr').addEventListener('click',()=>{if(!cur.sure){cur.sure=true;drawEx();return}
   cur.sure=false;cur.pick=null;clearEx(cur.d,cur.i);put(st.wt,cur.d,cur.i,null);save();build();drawEx();awake()});
+$('xe').addEventListener('click',()=>{if(endDay(cur.d,cur.tot,()=>{if(cur)drawEx()}))location.hash='workout'});
 $('xg').addEventListener('click',e=>{e.preventDefault();goNext()});
 /* Circles: untick any set to redo it from there; tick one to count it without the timer. */
 $('xl').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;const j=+b.dataset.j,{d,i,pl}=cur,a=st.act,mine=a&&a.d===d&&a.i===i;
@@ -548,13 +567,14 @@ function cal(){const s=stats(),weeks=16,start=addD(wk0,-7*(weeks-1)),first=Objec
 
 /* ---------- export and import */
 function rowsOut(){const out=[],dates=[...new Set([...Object.keys(st.log),...Object.keys(st.sets),...Object.keys(st.wt)])].sort();
-  for(const d of dates){const dt=pd(d),id=sidOn(dt);exOf(id).forEach((e,i)=>{const pl=plan(e),s=setsOf(d,i,pl),w=(st.wt[d]||{})[i]||[];
-    for(let j=0;j<Math.max(s.length,w.length);j++){const o=s[j];if(!o&&w[j]==null)continue;const t=o&&o.t?new Date(o.t):null;
-      out.push([st.name||'',d,WEEK[dt.getDay()][1],S[id].t,i+1,e.t,j+1,o?'yes':'no',w[j]!=null?w[j]:'',pl.reps,e.x,o&&o.w!=null?o.w:'',o&&o.r!=null?o.r:'',pl.rest||'',t?ymd(t)+' '+t.toTimeString().slice(0,8):''])}})}
+  for(const d of dates){const dt=pd(d),id=sidOn(dt);exOf(id).forEach((e,i)=>{const pl=plan(e),s=setsOf(d,i,pl),w=(st.wt[d]||{})[i]||[];let any=false;
+    for(let j=0;j<Math.max(s.length,w.length);j++){const o=s[j];if(!o&&w[j]==null)continue;any=true;const t=o&&o.t?new Date(o.t):null;
+      out.push([st.name||'',d,WEEK[dt.getDay()][1],S[id].t,i+1,e.t,j+1,o?'yes':'no',w[j]!=null?w[j]:'',pl.reps,e.x,o&&o.w!=null?o.w:'',o&&o.r!=null?o.r:'',pl.rest||'',t?ymd(t)+' '+t.toTimeString().slice(0,8):''])}
+    if(!any&&st.end[d])out.push([st.name||'',d,WEEK[dt.getDay()][1],S[id].t,i+1,e.t,'','skipped','',pl.reps,e.x,'','',pl.rest||'',''])})}
   return out}
 const HEAD=['name','date','weekday','session','exercise_order','exercise','set','done','weight_kg','target_reps','target_effort','set_seconds','rest_seconds','planned_rest_seconds','started_at'];
 const csvText=()=>'\ufeff'+[HEAD,...rowsOut()].map(r=>r.map(v=>{v=String(v);if(/^[=+@\-]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
-const backup=()=>JSON.stringify({v:3,name:st.name||'',log:st.log,sets:st.sets,wt:st.wt});
+const backup=()=>JSON.stringify({v:3,name:st.name||'',log:st.log,sets:st.sets,wt:st.wt,end:st.end});
 const say=t=>{$('bm').textContent=t};
 function dataTab(){const r=rowsOut(),n=r.filter(x=>x[7]==='yes').length;$('nme').value=st.name||'';$('bk').value=backup();say('');
   $('dsum').textContent=!okSave?'This browser is blocking storage, so nothing is being saved.':n?`${n} set${n===1?'':'s'} saved since ${short(pd(r[0][1]))} ${r[0][1].slice(0,4)}.`:'Nothing logged yet. Finish a set and it shows up here.'}
@@ -570,6 +590,7 @@ function restore(text){try{const o=JSON.parse(text);if(!o||!o.log||typeof o.log!
   each(o.sets,(d,i,v)=>{if(!rawSets(d,i).length&&Array.isArray(v))put(st.sets,d,i,v.map(cleanSet))});
   each(o.wt,(d,i,v)=>{if(!(st.wt[d]||{})[i]&&Array.isArray(v)&&v.some(num))put(st.wt,d,i,v.map(x=>num(x)?x:null))});
   each(o.log,(d,i,v)=>{if(v)put(st.log,d,i,true)});
+  for(const d in o.end||{})if(isDate(d)&&o.end[d]===true)st.end[d]=true;
   if(!st.name&&typeof o.name==='string')st.name=o.name.slice(0,40);
   save();dataTab();say('Imported and merged with what was already here.')}catch(e){say('That isn\'t a backup from this app. Nothing changed.')}}
 $('rsb').addEventListener('click',()=>restore($('bk').value));
@@ -582,7 +603,7 @@ $('rg').innerHTML='<tr><th></th>'+WEEK.map(d=>`<th>${d[1]}</th>`).join('')+'</tr
 
 /* ---------- routing */
 const P=['workout','streak','guide','data'];
-function route(){const h=location.hash.slice(1),x=h.match(/^x-([a-z]{3})-(\d+)$/),was=cur;cur=null;settle();
+function route(){const h=location.hash.slice(1),x=h.match(/^x-([a-z]{3})-(\d+)$/),was=cur;cur=null;sureEnd=false;clearTimeout(sureT);settle();
   if(x&&WEEK.some(w=>w[0]===x[1])&&dateOf(x[1])<=today){const id=WEEK.find(w=>w[0]===x[1])[2],ex=exOf(id),e=ex[+x[2]];
     if(e){day=x[1];cur={k:day,i:+x[2],d:ymd(dateOf(day)),e,ex,pl:plan(e),c:S[id].c,pick:null};P.forEach(q=>{$('p-'+q).hidden=true});$('p-ex').hidden=false;document.querySelector('.nav').hidden=true;build();drawEx();scrollTo(0,0);return}}
   $('p-ex').hidden=true;document.querySelector('.nav').hidden=false;
