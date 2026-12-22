@@ -44,15 +44,15 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page] svg{stroke-width:2.6}
 
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.day{border:0;background:none;color:var(--mute);padding:5px 0 7px;border-radius:14px;cursor:pointer;font-size:13px;font-weight:600;line-height:1.25;min-height:58px}
-.day b{display:block;font:700 18px/1.2 Archivo,sans-serif;color:var(--ink)}
-.day::after{content:"";display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0;background:color-mix(in srgb,var(--c) 45%,transparent)}
-.day.ok::after{width:16px;background:var(--go);border-radius:3px}
-.day.now b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.day[aria-selected=true]{background:var(--c);color:#fff}
-.day[aria-selected=true] b{color:#fff}
-.day[aria-selected=true]::after{background:#fff}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{position:relative;border:0;background:none;color:var(--mute);padding:4px 0 11px;cursor:pointer;font-size:12px;font-weight:500;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+.day b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 Archivo,sans-serif;color:var(--ink);transition:background .15s}
+.day.fut b{color:var(--mute);font-weight:600}
+.day.now b{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mute) 60%,transparent)}
+.day.now{color:var(--ink);font-weight:700}
+.day[aria-selected=true]{color:var(--ink);font-weight:700}
+.day[aria-selected=true] b{background:var(--c);color:#fff;box-shadow:none}
+.day.ok::after{content:"";position:absolute;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--go)}
 
 .hero{margin:10px 0 12px;border-radius:20px;padding:14px 16px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 90%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .hr{display:flex;align-items:center;gap:12px}
@@ -440,7 +440,7 @@ let day=tk,listY=0,cur=null,sureDay=false;
 function nextOf(ex,d,i){let n=ex.findIndex((x,j)=>j>i&&!isOn(d,j));return n<0?ex.findIndex((x,j)=>j!==i&&!isOn(d,j)):n}
 function render(){
   const k=day,id=WEEK.find(d=>d[0]===k)[2],I=S[id],dt=dateOf(k),d=ymd(dt),fut=dt>today,ex=exOf(id),a=st.act;
-  $('tabs').innerHTML=WEEK.map(w=>{const q=dateOf(w[0]);return `<button class="day${counts(q)?' ok':''}${w[0]===tk?' now':''}" role="tab" style="--c:var(${S[w[2]].c})" data-k="${w[0]}" aria-selected="${w[0]===k}" aria-label="${w[1]} ${q.getDate()}, ${S[w[2]].t}${counts(q)?', counted':''}">${w[1]}<b>${q.getDate()}</b></button>`}).join('');
+  $('tabs').innerHTML=WEEK.map(w=>{const q=dateOf(w[0]);return `<button class="day${counts(q)?' ok':''}${w[0]===tk?' now':''}${q>today?' fut':''}" role="tab" style="--c:var(${S[w[2]].c})" data-k="${w[0]}" aria-selected="${w[0]===k}" aria-label="${w[1]} ${q.getDate()}, ${S[w[2]].t}${w[0]===tk?', today':''}${counts(q)?', counted':''}">${w[1]}<b>${q.getDate()}</b></button>`}).join('');
   $('p-workout').style.setProperty('--c',`var(${I.c})`);
   const nd=ex.filter((e,i)=>isOn(d,i)).length,need=Math.ceil(ex.length*.7),s=stats(),live=a&&a.d===d?a.i:-1,over=!!st.end[d]&&live<0&&nd<ex.length,nowI=fut||over?-1:live>=0?live:ex.findIndex((e,i)=>!isOn(d,i)),began=nd||live>=0||Object.keys(st.sets[d]||{}).length;
   const lw=a&&WEEK.find(w=>ymd(dateOf(w[0]))===a.d),lv=a&&a.p==='rest'?'var(--stop)':'var(--go)',rd=a&&reading(a);
