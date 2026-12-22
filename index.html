@@ -125,6 +125,7 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .sets li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 12px 6px 10px}
 .sets .cur{background:color-mix(in srgb,var(--p) 13%,var(--card))}
 .sets .cur .tk span{border-color:var(--p)}
+.lw{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
 .wt{display:flex;align-items:center;height:44px;border-radius:12px;background:var(--well);padding-right:10px;font-size:14px;color:var(--mute);cursor:text}
 .wt input{width:62px;height:44px;border:0;background:none;color:var(--ink);font:700 18px Archivo,sans-serif;text-align:right;padding:0 5px 0 0;outline:none}
 .wt input::placeholder{color:var(--mute);opacity:.75;font-weight:600}
@@ -483,7 +484,7 @@ function build(){const {k,i,d,e,pl,ex}=cur;
   cur.last=pl.one?null:lastTime(d,e.t);$('xw').hidden=pl.one;
   $('xw').innerHTML=cur.last?`<span>Last session <span class="small">${cur.last.when}</span></span><b>${kg(cur.last.w)}</b>`:'<span>Last session</span><b class="none">No weight logged yet</b>';
   const w=(st.wt[d]||{})[i]||[];
-  $('xl').innerHTML=Array.from({length:pl.max},(_,j)=>`<li><button class="tk" data-j="${j}"><span></span></button><div><div class="nm">${pl.one?e.s:'Set '+(j+1)}</div><div class="sub"></div></div>${pl.one?'':`<label class="wt"><input data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="6" aria-label="Weight for set ${j+1} in kg" value="${w[j]!=null?w[j]:''}">kg</label>`}</li>`).join('');
+  $('xl').innerHTML=Array.from({length:pl.max},(_,j)=>`<li><button class="tk" data-j="${j}"><span></span></button><div><div class="nm">${pl.one?e.s:'Set '+(j+1)}${cur.last?` <span class="lw">last ${cur.last.w[j]!=null?cur.last.w[j]+' kg':'–'}</span>`:''}</div><div class="sub"></div></div>${pl.one?'':`<label class="wt"><input data-j="${j}" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="6" aria-label="Weight for set ${j+1} in kg" value="${w[j]!=null?w[j]:''}">kg</label>`}</li>`).join('');
 }
 function drawEx(){
   const {k,i,d,e,pl,ex}=cur,a=st.act,mine=!!a&&a.d===d&&a.i===i,s=setsOf(d,i,pl),n=nDone(s),on=isOn(d,i);
