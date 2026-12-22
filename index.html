@@ -87,6 +87,7 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .ex.dis{opacity:.65}
 .quiet{border:0;background:var(--well);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;cursor:pointer}
 .quiet.sure{background:var(--stop);color:#fff}
+.after .quiet{margin-left:auto}
 .after{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
 
 #p-ex{--p:var(--go);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:calc(92px + var(--foot))}
@@ -160,25 +161,8 @@ button,a,input,textarea{font:inherit;touch-action:manipulation}
 .facts div{color:var(--mute)}
 .facts b{color:var(--ink)}
 
-.scroll{overflow-x:auto}
-.rg{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
-.rg th{font-size:12px;font-weight:600;padding:3px 0;color:var(--mute)}
-.rg th:first-child{text-align:left;width:29%;line-height:1.2;color:var(--ink)}
-.rg td{height:28px;border-radius:6px;background:var(--well)}
-.rg td.l1{background:color-mix(in srgb,var(--c) 28%,var(--card))}
-.rg td.l2{background:color-mix(in srgb,var(--c) 58%,var(--card))}
-.rg td.l3{background:var(--c)}
-.why2{display:grid;gap:12px;margin-top:16px;font-size:15px}
-.pt{color:var(--mute)}
-.pt b{display:block;color:var(--ink)}
-.goals{display:grid;gap:12px}
-.g{background:var(--card);border-radius:18px;padding:16px;font-size:15px}
-.g .k{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:2px 9px;margin-bottom:8px}
-.g ul{margin:8px 0 0;padding-left:18px}
-.g li+li{margin-top:5px}
-.g .tag{font-weight:600;margin-right:5px}
-.rules,.plain{margin:0;padding-left:20px;font-size:15px}
-.rules li+li,.plain li+li{margin-top:7px}
+.plain{margin:0;padding-left:20px;font-size:15px}
+.plain li+li{margin-top:7px}
 
 .field{display:block;font-size:15px;font-weight:600;margin-bottom:14px}
 .field input{display:block;width:100%;height:48px;margin-top:6px;border:0;border-radius:12px;background:var(--well);color:var(--ink);padding:0 14px;font-weight:500;font-size:16px}
@@ -196,7 +180,6 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <nav class="nav" aria-label="Sections">
   <a href="#workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>Workout</a>
   <a href="#streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg>Streak</a>
-  <a href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.5 0 6.5.5 8.5 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Plan guide</a>
   <a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Data</a>
 </nav>
 
@@ -262,65 +245,6 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <p class="small">Closing the app, refreshing, restarting the phone, going offline and app updates all keep your data. Safari, Chrome and the home screen app each keep their own separate copy, so one can look empty while another has everything.</p>
   </div>
 </div></section>
-
-<div class="pane" id="p-guide" hidden>
-<div class="wrap stack">
-<h1 class="title" style="margin-bottom:0">Plan guide</h1>
-<section class="card">
-  <h2>Why the week is in this order</h2>
-  <p class="small" style="margin-bottom:14px">Six gym days plus boxing on Saturday. Same exercises, sets and weights he set. Only the days are arranged so no muscle gets hit hard again before it has recovered. Darker cells mean harder work.</p>
-  <table class="rg" id="rg"></table>
-  <div class="why2">
-    <div class="pt"><b>Back: 2+ days between pulls</b>Pull A on Sunday, Pull B on Thursday. The old order had Friday's pull back on Sunday with only 1 day between.</div>
-    <div class="pt"><b>No grip work the day before a pull</b>His own rule. Carries and wrist curls (Tue, Fri) never come the day before Sunday's or Thursday's pull-ups.</div>
-    <div class="pt"><b>Wednesday is the light day</b>Arms + hips + core is his lowest-fatigue session, so Thursday's Pull B still comes in fresh. Biceps are hit directly Wed and Fri, triceps Sun and Wed.</div>
-    <div class="pt"><b>Side delts never on back-to-back days</b>Sun, Tue and Fri.</div>
-    <div class="pt"><b>Pressing and hamstrings spaced out</b>Chest: Tue and Fri. Hamstrings: Mon (RDL) and Thu (Nordics), with the rest day between.</div>
-    <div class="pt warn"><b>Watch these two</b>Tuesday's reverse Nordics come the day after heavy legs, and Saturday's boxing works the shoulders before Sunday's pull. Both are manageable. Ease off if you're sore.</div>
-  </div>
-</section>
-
-<section>
-  <h2>What each goal gets from this week</h2>
-  <div class="goals">
-    <div class="g" style="--c:var(--push)"><div class="k">Goal 1</div><h3>Lean bulk</h3><p>The lifting gives your body the reason to grow. Food decides whether the gain is muscle or fat.</p><ul>
-      <li>Eat about 200–300 kcal above maintenance. Not more.</li>
-      <li>Protein: 1.6–2.2 g per kg of bodyweight, every day.</li>
-      <li>Weigh in weekly at the same time. Aim for +0.25–0.5 kg a month. Faster than that is mostly fat.</li>
-      <li>Sleep 7.5–9 hours.</li></ul></div>
-    <div class="g" style="--c:var(--pull)"><div class="k">Goal 2</div><h3>V-taper</h3><p>Wide shoulders and back make the waist look smaller. His program is built around this.</p><ul>
-      <li><span class="tag">Side delts</span>3 × a week (Sun, Tue, Fri), about 12 hard sets</li>
-      <li><span class="tag">Lats</span>2 × a week (Sun, Thu), pull-ups first</li>
-      <li><span class="tag">Upper chest</span>incline presses on Tue and Fri</li>
-      <li>No side crunches: they thicken the waist.</li></ul></div>
-    <div class="g" style="--c:var(--legs)"><div class="k">Goal 3</div><h3>Plyometrics & agility</h3><p>Power is trained Monday. Agility comes from boxing on Saturday.</p><ul>
-      <li><span class="tag">Mon</span>Kettlebell swing (or trap-bar jump / jump squat)</li>
-      <li><span class="tag">Sat</span>Boxing footwork, bag and pads. Futsal works too.</li>
-      <li><span class="tag">Every session</span>Hip and ankle mobility. Knee over 2nd toe on every jump.</li>
-      <li>Extra speed work replaces a Monday lift. Never add it on top.</li></ul></div>
-    <div class="g" style="--c:var(--sport)"><div class="k">Goal 4</div><h3>Cardio</h3><p>Cardio stays light during the week so it doesn't eat into recovery. Saturday is the engine day.</p><ul>
-      <li><span class="tag">Sat</span>Boxing or futsal, 45–60 min</li>
-      <li><span class="tag">Wed</span>Optional 10–15 min easy bike or walk after arms</li>
-      <li><span class="tag">Daily</span>Walk 8–10k steps. It burns fat without hurting recovery.</li></ul></div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>Rules for every set</h2>
-  <ol class="rules">
-    <li>Mobility first: 5–7 min of hip and ankle work before every session (90/90, couch stretch, deep squat, ankle rocks).</li>
-    <li>Effort 8–9 out of 10: stop 1 to 2 reps before failure. Never take heavy compounds to failure.</li>
-    <li>Never load into joint pain. Switch to a hold or a shorter range of motion.</li>
-    <li>On every squat, lunge and jump, your knee tracks over your 2nd toe.</li>
-    <li>Progress one thing per session: weight or reps, never both.</li>
-    <li>Rest: strength 3–5 min · muscle 2–3 min · pump 60–90 s · explosive 2+ min.</li>
-    <li>Compounds before isolation. Push-ups and carries come last.</li>
-    <li>Missed a day? Do it on Wednesday instead of the arm day. Don't double up on another day.</li>
-    <li>Streak: a day counts when you tick 70% of it. Skipping Wednesday never breaks it.</li>
-  </ol>
-</section>
-</div>
-</div>
 
 <script>
 {
@@ -471,7 +395,7 @@ function render(){
     return `<div class="ex${on?' done':''}${i===nowI?' now':''}${fut?' dis':''}"><button class="tk${on?' on':''}" data-i="${i}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick off'} ${e.t}"${fut?' disabled':''}><span>${on?'✓':i||'W'}</span></button>
     <div><div class="nm">${fut?e.t:`<a href="#x-${k}-${i}">${e.t}</a>`}</div><div class="sub">${e.s}${e.r?` · rest ${e.r}`:''}</div>${extra?`<div class="sub">${extra}</div>`:''}</div>${fut?'':'<i class="chev"></i>'}</div>`}).join('')+'</div>'+
     (fut?'<p class="small" style="margin-top:12px">This day is still ahead. You can look, but it opens on the day.</p>':
-    `${nd&&nd<ex.length&&!over&&live<0?`<button class="act end${sureEnd?' sure':''}" id="de" style="width:100%;margin-top:12px">${endLabel()}</button>`:''}<div class="after"><p class="small">${over?'Day ended. Open a skipped exercise and tap START to pick it back up.':'Tap an exercise for its timer. Tap a circle to tick it off without one.'}</p><button class="quiet${sureDay?' sure':''}" id="rs" style="flex:none">${sureDay?'Tap again':'Clear this day'}</button></div>`);
+    `${nd&&nd<ex.length&&!over&&live<0?`<button class="act end${sureEnd?' sure':''}" id="de" style="width:100%;margin-top:12px">${endLabel()}</button>`:''}<div class="after">${over?'<p class="small">Day ended. Open a skipped exercise and tap START to pick it back up.</p>':''}<button class="quiet${sureDay?' sure':''}" id="rs" style="flex:none">${sureDay?'Tap again':'Clear this day'}</button></div>`);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){day=b.dataset.k;sureDay=sureEnd=false;render()}});
 $('hero').addEventListener('click',()=>{listY=0});
@@ -597,17 +521,13 @@ $('rsb').addEventListener('click',()=>restore($('bk').value));
 $('imp').addEventListener('change',async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''});
 $('impl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('imp').click()}});
 
-/* ---------- plan guide grid */
-const M=[['Back / lats','--pull',{A:3,F:3,C:1}],['Chest + front delts','--push',{B:3,E:3,X:1}],['Side delts','--sh',{A:3,B:3,E:3,X:1}],['Biceps','--arms',{B:3,D:3,A:1,F:1}],['Triceps','--arms',{A:3,D:3,B:2,E:2}],['Grip / forearms','--rest',{B:3,E:3,C:2,A:1,F:1}],['Quads + glutes','--legs',{C:3,D:1,E:1,F:1,X:2}],['Hamstrings','--legs',{C:3,F:3,X:1}],['Cardio','--sport',{X:3}]];
-$('rg').innerHTML='<tr><th></th>'+WEEK.map(d=>`<th>${d[1]}</th>`).join('')+'</tr>'+M.map(m=>`<tr><th>${m[0]}</th>`+WEEK.map(d=>{const v=m[2][d[2]]||0;return `<td class="${v?'l'+v:''}" style="--c:var(${m[1]})" title="${m[0]} ${d[1]}"></td>`}).join('')+'</tr>').join('');
-
 /* ---------- routing */
-const P=['workout','streak','guide','data'];
+const P=['workout','streak','data'];
 function route(){const h=location.hash.slice(1),x=h.match(/^x-([a-z]{3})-(\d+)$/),was=cur;cur=null;sureEnd=false;clearTimeout(sureT);settle();
   if(x&&WEEK.some(w=>w[0]===x[1])&&dateOf(x[1])<=today){const id=WEEK.find(w=>w[0]===x[1])[2],ex=exOf(id),e=ex[+x[2]];
     if(e){day=x[1];cur={k:day,i:+x[2],d:ymd(dateOf(day)),e,ex,pl:plan(e),c:S[id].c,pick:null};P.forEach(q=>{$('p-'+q).hidden=true});$('p-ex').hidden=false;document.querySelector('.nav').hidden=true;build();drawEx();scrollTo(0,0);return}}
   $('p-ex').hidden=true;document.querySelector('.nav').hidden=false;
-  const p=['week','goals','rules'].includes(h)?'guide':P.includes(h)?h:'workout';
+  const p=P.includes(h)?h:'workout';
   if(p==='streak')cal();if(p==='workout'){sureDay=false;render()}if(p==='data')dataTab();
   P.forEach(q=>{$('p-'+q).hidden=q!==p});
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+p?'page':'false'));scrollTo(0,was&&p==='workout'?listY:0)}
